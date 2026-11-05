@@ -44,16 +44,45 @@ sudo unshare --pid --fork --mount-proc bash
 Result is,
 
 ![PID namespace result](pid.png)
-You can see the shell is running as PID 1 inside the new PID namespace. Because it has create seperate isolated processes. And numbering system is always starting from 1. 
+You can see the shell is running as PID 1 inside the new PID namespace. Because it created a seperate, isolated processe tree. And numbering system is always starting from 1. 
+Here `$$` is a special built-in variable that has stored the process id of current shell or script. 
 
 I opened another terminal and run `ps aux`,
 ![ps aux result in a new terminal](pid1.png)
 
-This figure shows running processes of the host OS.
+This figure shows running processes of the host OS. The same shell has a
+different PID on the host, because the two are in different PID namespaces.
+You can prove it by comparing the namespace IDs:
+
+```bash
+readlink /proc/$$/ns/pid
+```
+
+Run it in both terminals. The numbers differ.
+Note: Here is an extra note about this `/proc/$$/ns/pid` directory.
+- `/proc` is a virtual file system that expose process and kernel information. 
+- `$$` is a variable that provide the process id of current running shell.
+- `ns` inside this directery, all the namespaces are contained for a relevant process id.
+- `pid` reference to its PID namespace.
 
 
+# USER
+
+This user namespace isolates user and group IDs. Every Linux process has a user identity, but there is an important distinction between a process's owner and the responsibility of a USER namespace.
+
+The USER namespace does not simply allocate a user to every process. Instead, it provides isolated user and group ID mappings, allowing the same numeric UID or GID to have different meanings in different namespaces.
+A process can be **root (UID 0) inside** the namespace, while it is only a normal user on the host.
+
+```bash
+unshare --user --map-root-user bash
+```
+
+# UTS
+
+```bash
 sudo unshare --uts bash
 readlink /proc/$$/ns/uts
+```
 
 
 ####################################################################
