@@ -79,6 +79,11 @@ lahiru@DuelHunter:/mnt/d/linux-to-eBPF-lab$ ip a
 
 ### `dig google.com` (or `nslookup`)
 
+- We will continue with `nslookup` command. 
+- `nslookup` means Name Server Lookup. It is used to query DNS servers and retrive information such as domain names and IP addresses.
+![nslookup output](nslookup.png)
+
+what is a DNS resolver?
 - Queries DNS and shows the resolution result: query section, answer section
    (A/AAAA records), and TTL.
 - `dig` is more verbose and scriptable; `nslookup` is simpler and older.
