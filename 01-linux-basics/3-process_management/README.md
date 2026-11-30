@@ -102,3 +102,5 @@ For example, it can:
 - Close log files
 - Release resources
 - Exit cleanly
+
+[Next lesson: Networking commands →](../4-networking_commands/README.md)

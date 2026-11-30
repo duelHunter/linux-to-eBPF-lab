@@ -146,3 +146,5 @@ Application B
 ```
 
 Everything stays inside the operating system.
+
+[Next lesson: System logs →](../5-system_logs/README.md)
