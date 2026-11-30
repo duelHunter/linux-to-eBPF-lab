@@ -1,5 +1,11 @@
 # Process management commands
 
+Linux process management is the practice of creating, monitoring, controlling, and terminating processes running on a Linux operating system.
+
+A process is an instance of a running program. Whenever you execute a command, start an application, or run a background service, the Linux kernel creates and manages a process to execute its instructions.
+
+Understanding process management is essential for Linux system administration, DevOps, and Site Reliability Engineering (SRE). It helps engineers investigate high CPU usage, identify memory leaks, troubleshoot unresponsive applications, manage background services, and diagnose production incidents.
+
 Run:
 
 Tell Linux to pause the current process for 1000 seconds.
@@ -8,55 +14,77 @@ Tell Linux to pause the current process for 1000 seconds.
 sleep 1000
 ```
 
-In another terminal:
-
-```bash
-ps aux
-top
-htop
-kill
-kill -9
-```
-
-Find the PID:
+In another terminal you can check
 
 ```bash
 ps aux | grep sleep
+```
+![sleep_process](sleep_process.png)
+
+
+You can find the PID:
+
+```bash
 pgrep sleep
 ```
 
-Kill the process:
+## Process Lifecycle
+
+Linux processes follow a lifecycle from creation to termination.
+
+![Process Lifecycle](process-lifecycle.png)
+
+1. ### Process Creation
+
+Linux commonly creates new processes using the `fork()` system call.
+
+The child process initially receives a copy of the parent's process context. The child can then use the `exec()` family of system calls to replace its program with another executable.
+
+For example:
 
 ```bash
-kill <PID>    # sends SIGTERM (15) - polite request to stop
-kill -9 <PID> # sends SIGKILL (9) - force kill, cannot be ignored
+ls
 ```
 
-## Document
+Your shell creates a child process to execute the `ls` program. You can learn these deeply in system call section.
 
-### PID
+2. ### Process Execution
 
-- PID = Process ID, a unique number the kernel assigns to every running
-  process.
-- `ps aux` and `pgrep <name>` are the easiest ways to find it.
-- PPID (parent PID) shows which process spawned it.
+Once created, the process is scheduled by the Linux kernel.
 
-### Process state
+The scheduler determines which process gets CPU time and when. Multiple processes may compete for CPU resources, so the scheduler distributes CPU time according to scheduling policies and priorities.
+
+3. ### Process Termination
+
+A process terminates when it completes execution or receives a signal requesting termination.
+
+For example:
+
+```bash
+kill 1234
+```
+
+This sends the default `SIGTERM` signal to process ID 1234.
+
+## Process state
 
 Seen in the `STAT` column of `ps aux` / `top`:
 
-| Code | Meaning |
-|------|---------|
-| R | Running or runnable (on run queue) |
-| S | Sleeping (waiting for an event, interruptible) |
-| D | Uninterruptible sleep (usually waiting on I/O) |
-| T | Stopped (e.g. via `Ctrl+Z` or `SIGSTOP`) |
-| Z | Zombie (finished but not yet reaped by parent) |
+
+| State | Meaning |
+|--------|--------|
+| R | Running or runnable |
+| S | Interruptible sleep |
+| D | Uninterruptible sleep, commonly waiting for I/O |
+| T | Stopped or traced |
+| Z | Zombie process |
+| I | Idle kernel thread |
 
 `sleep 1000` shows up as `S` since it is idle, waiting for its timer.
 
-### Signal handling
-- Signals are how processes are told to do something (terminate, pause, reload config, etc.).
+## Signal handling
+Signals are software notifications sent to processes to communicate events or request specific actions.
+They are commonly used to control processes, handle interruptions, and manage application shutdown.
 - `kill` doesn't always kill — it just sends a signal (default is `SIGTERM`, 15).
 - Common signals:
   - `SIGTERM (15)` - ask the process to terminate gracefully; can be caught/handled.
