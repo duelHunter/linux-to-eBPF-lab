@@ -1,5 +1,11 @@
 # Networking commands
 
+Linux networking is the practice of connecting a Linux system to other systems, and inspecting, configuring, and troubleshooting that connection using the network stack built into the Linux kernel.
+
+A network interface is the point where a system connects to a network. Whenever you open a website, call an API, or connect to a server over SSH, the Linux kernel uses network interfaces, routing rules, and sockets to send and receive the data.
+
+Understanding networking commands is essential for Linux system administration, DevOps, and Site Reliability Engineering (SRE). It helps engineers check connectivity, find which service is listening on a port, investigate slow responses and DNS failures, and diagnose production incidents. These commands also build the foundation for network observability and eBPF tracing later in this lab.
+
 Run:
 
 ```bash
@@ -83,6 +89,10 @@ lahiru@DuelHunter:/mnt/d/linux-to-eBPF-lab$ ip a
 - `nslookup` means Name Server Lookup. It is used to query DNS servers and retrive information such as domain names and IP addresses.
 ![nslookup output](nslookup.png)
 
+- `dig` gives the same answer in more detail (query, answer, TTL) and is easier
+   to use in scripts: `dig google.com`.
+- How DNS works internally (resolvers, root and TLD servers, record types) is
+   covered in the future networking module.
 
 ### `traceroute google.com` (or `tracepath`)
 
@@ -100,7 +110,7 @@ lahiru@DuelHunter:/mnt/d/linux-to-eBPF-lab$ ip a
 
 ## Notes
 1. What is a Loopback interface?
-Loopback interface is a virtual network interface that allows your computer to communicate with  itself. Now imagine you are taking with yourself. That massage never leaves you. That's exactly loopback interface does.
+Loopback interface is a virtual network interface that allows your computer to communicate with  itself. Now imagine you are talking to yourself. That message never leaves you. That's exactly what the loopback interface does.
 
 2. Why does Linux have a loopback interface?
 
@@ -119,5 +129,24 @@ Application B
 ```
 
 Everything stays inside the operating system.
+
+3. Putting the commands together
+
+When a site or service is not reachable, check one layer at a time:
+
+```text
+1. ip a              -> do I have an IP address?
+2. ip route          -> is there a default gateway?
+3. ping <gateway>    -> can I reach my router?
+4. ping 8.8.8.8      -> is the internet reachable (no DNS involved)?
+5. ping google.com   -> works by IP but fails by name = DNS problem
+6. traceroute <host> -> where do packets stop, or slow down?
+7. ss -tulnp         -> is the service listening on the expected port?
+8. curl -I <url>     -> does the application answer correctly?
+```
+
+Each step rules out one layer, so you find the failing one instead of
+guessing. The same order is used later in the observability section, where
+latency and errors are measured at each layer.
 
 [Next lesson: System logs →](../5-system_logs/README.md)
