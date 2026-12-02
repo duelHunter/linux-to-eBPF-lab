@@ -17,3 +17,4 @@ pnpm-debug.log*
 *.tsbuildinfo
 
 .pre-commit-config.yaml
+write-linux-process-article2026-11-30.pdf
