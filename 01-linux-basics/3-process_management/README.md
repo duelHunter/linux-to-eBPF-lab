@@ -1,4 +1,4 @@
-# Process management commands
+# Linux Process management
 
 Linux process management is the practice of creating, monitoring, controlling, and terminating processes running on a Linux operating system.
 

@@ -1,4 +1,4 @@
-# File permissions commands
+# Linux File Permissions
 
 ### Why this matters
 

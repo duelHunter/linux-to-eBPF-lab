@@ -1,4 +1,4 @@
-# Networking commands
+# Linux Networking Fundamentals
 
 Linux networking is the practice of connecting a Linux system to other systems, and inspecting, configuring, and troubleshooting that connection using the network stack built into the Linux kernel.
 
