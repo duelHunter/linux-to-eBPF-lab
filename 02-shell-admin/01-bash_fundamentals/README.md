@@ -44,13 +44,6 @@ For example,
 
 ![Output of double quotes vs single quotes](quotes-difference.png)
 
-| Quotes | Behavior |
-|--------|----------|
-| `"..."` | expands `$variables` and `$(commands)` |
-| `'...'` | literal text, nothing is expanded |
-
-Quote your variables (`"$name"`). Unquoted values are split on spaces, a
-common cause of broken scripts.
 
 ## Exit status
 
@@ -95,6 +88,9 @@ env | head
 printenv HOME
 echo $HOME $USER
 ```
+For example,
+
+![An exported variable appears in env and is visible to the child shell](global-var.png)
 
 The kernel keeps the environment of every process, which you can read directly:
 

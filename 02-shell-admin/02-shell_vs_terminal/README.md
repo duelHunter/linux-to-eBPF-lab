@@ -53,6 +53,10 @@ ps -p $$
 tty
 ```
 
+For example,
+
+![Output of echo $0, ps -p $$ and tty showing a Bash shell on /dev/pts/2](present-shell.png)
+
 - `echo $0` prints the name of the shell you are running right now.
 - `ps -p $$` shows the process of the current shell (`$$` is its PID).
 - `tty` prints the terminal device the shell is connected to, for example

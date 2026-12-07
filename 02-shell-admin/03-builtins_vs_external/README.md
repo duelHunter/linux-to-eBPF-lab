@@ -38,12 +38,7 @@ which ls
 
 Example output:
 
-```text
-cd is a shell builtin
-ls is /usr/bin/ls
-echo is a shell builtin
-/usr/bin/ls
-```
+![Output of type and which for builtins and external commands](builting-vs-external.png)
 
 - `type` is a builtin and tells you how Bash will treat a name.
 - `which` only searches for files in `PATH`, so it does not know about
@@ -70,6 +65,10 @@ List all builtins, and read the help for one:
 compgen -b | head
 help cd
 ```
+
+For example,
+
+![help works for the builtin cd but has no topic for the external command ls](help-and-man.png)
 
 For external commands use `man ls` instead.
 
